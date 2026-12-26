@@ -264,10 +264,28 @@ body.login-mode .app{display:none!important}
 <button data-page="help"><span class="ico">?</span><span class="navtext">Help</span></button>
 </nav><div class="sidefoot">GO GUJARATI<br>Personal test workspace<br>Cloud encoder: Not connected</div></aside>
 <main class="main" id="mainApp"><header class="topbar"><div class="crumb">StreamNow24×7 / <b id="crumb">Home</b></div><div class="userchip"><div class="avatar" id="avatarTop">G</div><span id="topName">GO GUJARATI</span></div></header>
-<section class="page active" id="page-home"><div class="hero"><div><div class="eyebrow">YOUR PRIVATE CONTROL ROOM</div><h1>GO GUJARATI <span style="color:var(--cyan)">LIVE</span></h1><p>તમારા વીડિયો મેનેજ કરો, Live Slot ની સ્થિતિ જુઓ અને એક જ જગ્યાએથી streaming setup સંભાળો.</p></div><div class="badge">● PERSONAL MODE</div></div>
-<div class="stats"><div class="stat"><strong id="homeStatus">OFFLINE</strong><span>Live status</span></div><div class="stat"><strong id="homeVideos">0</strong><span>Saved videos</span></div><div class="stat"><strong>01</strong><span>Personal live slot</span></div></div>
-<div class="grid"><div class="card"><h2>▶ Live Preview</h2><div class="preview" id="homePreview"><div class="placeholder"><div class="play">▶</div><b>તમારો વીડિયો અહીં દેખાશે</b><p>Video Library માંથી MP4 પસંદ કરો.</p></div></div><div class="actions"><button class="btn primary" id="homeStart">Start Preview</button><button class="btn secondary" id="homeStop" disabled>Stop Preview</button><button class="btn secondary" onclick="go('videos')">Manage Videos</button></div><div class="status"><span class="dot" id="homeDot"></span><span id="homeStatusLine">Preview બંધ છે · YouTube પર LIVE નથી</span></div></div>
-<div class="card"><h2>Quick Actions</h2><div class="list"><div class="rowitem"><div><b>Video Library</b><small>MP4 upload અને remove કરો</small></div><button class="btn secondary" onclick="go('videos')">Open</button></div><div class="rowitem"><div><b>Live Slot</b><small>તમારી slot ની સ્થિતિ</small></div><button class="btn secondary" onclick="go('slot')">View</button></div><div class="rowitem"><div><b>Profile</b><small>Channel details</small></div><button class="btn secondary" onclick="go('profile')">Edit</button></div></div><div class="notice">આ હાલ Personal Demo છે. Cloud Server જોડાયા વગર YouTube પર 24×7 LIVE શરૂ નહીં થાય.</div></div></div></section>
+<section class="page active" id="page-home">
+<div class="grid home-cards">
+ <div class="card">
+  <h2>▣ Slot</h2>
+  <div class="list">
+   <div class="rowitem"><div><b>Active</b><small>હાલ ચાલુ Slot</small></div><strong>0</strong></div>
+   <div class="rowitem"><div><b>Expire</b><small>સમાપ્ત થયેલી Slot</small></div><strong>0</strong></div>
+   <div class="rowitem"><div><b>Inactive</b><small>હાલ બંધ Slot</small></div><strong>1</strong></div>
+  </div>
+  <div class="actions"><button class="btn primary" onclick="go('slot')">Action · View Slot</button></div>
+ </div>
+ <div class="card">
+  <h2>▶ Video</h2>
+  <div class="stat"><strong id="homeVideos">0</strong><span>Saved Videos</span></div>
+  <p class="muted" style="font-size:12px;line-height:1.6">તમારા MP4 વીડિયો ઉમેરો, preview જુઓ અથવા remove કરો.</p>
+  <div class="actions"><button class="btn primary" onclick="go('videos')">Action · Manage Video</button></div>
+ </div>
+</div>
+<div hidden>
+ <strong id="homeStatus">OFFLINE</strong><div id="homePreview"></div><button id="homeStart"></button><button id="homeStop"></button><span id="homeDot"></span><span id="homeStatusLine">Preview બંધ છે · YouTube પર LIVE નથી</span>
+</div>
+</section>
 <section class="page" id="page-videos"><div class="hero"><div><div class="eyebrow">CONTENT MANAGEMENT</div><h1>Video Library</h1><p>તમારા original MP4 વીડિયો ઉમેરો, preview જુઓ અને જરૂર ન હોય તે remove કરો.</p></div><div class="badge" id="videoCountBadge">0 VIDEOS</div></div>
 <div class="grid"><div class="card"><h2>Upload New Video</h2><div class="upload"><div class="play">＋</div><b>MP4 વીડિયો પસંદ કરો</b><p class="hint">તમારા ફોન અથવા કમ્પ્યુટરમાંથી વીડિયો પસંદ કરો.</p><input id="videoFiles" type="file" accept="video/mp4,video/*" multiple></div><p class="hint">હાલ વીડિયો આ browser session માં local preview માટે ઉપલબ્ધ રહેશે. Cloud પર upload અથવા બીજા device પર sync થતો નથી.</p></div><div class="card"><h2>Selected Video Preview</h2><div class="preview" id="videoPreview"><div class="placeholder">હજુ કોઈ વીડિયો પસંદ નથી.</div></div><div class="actions"><button class="btn primary" id="videoPlay" disabled>Play Preview</button><button class="btn danger" id="removeSelected" disabled>Remove Video</button></div></div></div>
 <div class="card" style="margin-top:17px"><h2>Your Videos</h2><div class="list" id="videoList"><div class="muted">હજુ કોઈ વીડિયો ઉમેર્યો નથી.</div></div></div></section>
