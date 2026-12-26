@@ -248,6 +248,9 @@ body.login-mode .loginbox .hint{font-size:11px!important;line-height:1.5!importa
  body.login-mode .loginbox .btn{min-height:46px!important}
 }
 
+
+/* Fix: hide the full app shell while login is shown; otherwise its 100vh min-height pushes login below the first screen */
+body.login-mode .app{display:none!important}
 </style></head><body><div class="app">
 <aside class="sidebar"><div class="brand"><div class="logo">S</div><div class="brandtext"><b>StreamNow<span style="color:var(--cyan)">24×7</span></b><br><small>Personal Streaming Studio</small></div></div>
 <div class="navlabel">WORKSPACE</div><nav class="nav">
