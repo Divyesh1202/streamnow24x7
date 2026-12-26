@@ -319,7 +319,8 @@ function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.togg
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 function showLogin(){document.body.classList.add('login-mode');$('mainApp').style.display='none';$('loginPage').style.display='flex'}
 function showApp(){document.body.classList.remove('login-mode');$('loginPage').style.display='none';$('mainApp').style.display='block'}
-$('loginBtn').addEventListener('click',()=>{if(!$('loginUser').value.trim()||!$('loginPass').value){alert('Username અને password નાખો.');return}showApp();$('topName').textContent=$('loginUser').value.trim();$('profileName').value=$('loginUser').value.trim();$('profileDisplay').textContent=$('loginUser').value.trim();$('avatarTop').textContent=$('loginUser').value.trim().charAt(0).toUpperCase()});
+function enterDashboard(username){const name=(username||'GO GUJARATI').trim();showApp();$('topName').textContent=name;$('profileName').value=name;$('profileDisplay').textContent=name;$('avatarTop').textContent=name.charAt(0).toUpperCase();$('profileAvatar').textContent=name.charAt(0).toUpperCase()}
+$('loginBtn').addEventListener('click',()=>{const username=$('loginUser').value.trim();if(!username||!$('loginPass').value){alert('Username અને password નાખો.');return}try{localStorage.setItem('streamnow24_saved_login',username)}catch(e){alert('આ browser માં login save થઈ શક્યું નથી.')}enterDashboard(username)});
 const BYTES_GB=1024*1024*1024;const SLOT_COUNT=1;const STORAGE_LIMIT=SLOT_COUNT*2*BYTES_GB;const MAX_VIDEO_SIZE=2*BYTES_GB;
 function formatSize(bytes){return bytes>=BYTES_GB?(bytes/BYTES_GB).toFixed(2)+' GB':(bytes/1048576).toFixed(1)+' MB'}
 function setVideoPreview(target,idx){if(!videos[idx])return;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(videos[idx].file);target.innerHTML='<video id="activeVideo" controls playsinline loop></video>';$('activeVideo').src=objectUrl;selected=idx;$('videoPlay').disabled=false;$('removeSelected').disabled=false;renderVideos()}
@@ -368,5 +369,5 @@ $('homeStop').addEventListener('click',()=>{const v=$('activeVideo');if(v)v.paus
 $('slotCheck').addEventListener('click',()=>alert('Live Slot: Offline. Cloud encoder હજી connect નથી.'));
 $('saveProfile').addEventListener('click',()=>{const n=$('profileName').value.trim()||'GO GUJARATI';$('profileDisplay').textContent=n;$('topName').textContent=n;$('avatarTop').textContent=n.charAt(0).toUpperCase();$('profileAvatar').textContent=n.charAt(0).toUpperCase();alert('આ browser session માટે profile update થઈ. Cloud sync ઉપલબ્ધ નથી.')});
 $('helpCopy').addEventListener('click',()=>{const msg='Subject: '+$('helpSubject').value+'\n\n'+$('helpMessage').value;if(!msg.trim()){alert('પહેલા message લખો.');return}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(()=>$('helpHint').textContent='Message copied.').catch(()=>alert(msg));else alert(msg)});
-showLogin();
+try{const savedLogin=localStorage.getItem('streamnow24_saved_login');if(savedLogin){$('loginUser').value=savedLogin;enterDashboard(savedLogin)}else{showLogin()}}catch(e){showLogin()}
 </script></body></html>
