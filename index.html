@@ -137,6 +137,31 @@ body.login-mode .loginbox .hint{font-size:10px;line-height:1.4;margin:8px 0 0}
  body.login-mode .loginbox .btn{min-height:40px}
  body.login-mode .loginbox .hint{margin-top:5px}
 }
+
+/* Correct login layout without shrinking its contents */
+body.login-mode{min-height:100dvh;height:auto;overflow-x:hidden;overflow-y:auto}
+body.login-mode .sidebar{display:none!important}
+body.login-mode #mainApp{display:none!important}
+body.login-mode #loginPage{position:relative!important;inset:auto!important;width:100%;min-height:100dvh!important;height:auto!important;display:flex!important;align-items:center;justify-content:center;padding:32px 20px!important;overflow:visible!important;box-sizing:border-box}
+body.login-mode .loginwrap{width:min(100%,500px)!important;max-width:500px!important;max-height:none!important;margin:0 auto!important;transform:none!important;display:block!important}
+body.login-mode .loginbrand{margin:0 0 22px!important}
+body.login-mode .loginbrand .logo{width:58px;height:58px;margin:0 auto 12px;border-radius:18px}
+body.login-mode .loginbrand b{font-size:22px!important}
+body.login-mode .loginbrand p{font-size:15px;margin:7px 0 0}
+body.login-mode .loginbox{width:100%;padding:28px!important;border-radius:18px}
+body.login-mode .loginbox h2{font-size:21px!important;margin:0 0 10px}
+body.login-mode .loginbox .field{margin:15px 0}
+body.login-mode .loginbox .field label{font-size:12px;margin-bottom:7px}
+body.login-mode .loginbox .field input{min-height:50px;padding:13px 14px}
+body.login-mode .loginbox .btn{min-height:50px;padding:13px 16px;font-size:14px}
+body.login-mode .loginbox .hint{font-size:12px;line-height:1.6;margin-top:12px}
+@media(max-width:600px){
+ body.login-mode #loginPage{padding:24px 16px!important}
+ body.login-mode .loginwrap{width:100%!important;max-width:500px!important}
+ body.login-mode .loginbrand{margin-bottom:18px!important}
+ body.login-mode .loginbox{padding:22px!important}
+ body.login-mode .loginbox .field{margin:13px 0}
+}
 </style></head><body><div class="app">
 <aside class="sidebar"><div class="brand"><div class="logo">S</div><div class="brandtext"><b>StreamNow<span style="color:var(--cyan)">24×7</span></b><br><small>Personal Streaming Studio</small></div></div>
 <div class="navlabel">WORKSPACE</div><nav class="nav">
