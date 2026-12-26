@@ -251,7 +251,7 @@ body.login-mode .loginbox .hint{font-size:11px!important;line-height:1.5!importa
 
 /* Fix: hide the full app shell while login is shown; otherwise its 100vh min-height pushes login below the first screen */
 body.login-mode .app{display:none!important}
-</style></head><body><div class="app">
+</style>\n<style>\n.video-library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px}.video-tile{position:relative;min-width:0;padding:9px;background:#0b1527;border:1px solid var(--line);border-radius:13px;overflow:hidden}.video-tile-media{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#02050b;border-radius:9px}.video-delete{position:absolute;top:15px;right:15px;width:36px;height:36px;border:1px solid #713b49;border-radius:10px;background:#44202c;color:#fff;font-size:17px;display:grid;place-items:center;z-index:2}.video-tile-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:9px 0 4px}.video-tile small{font-size:11px}@media(max-width:560px){.video-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.video-tile{padding:7px}.video-delete{top:12px;right:12px;width:32px;height:32px}}\n</style>\n</head><body><div class="app">
 <aside class="sidebar"><div class="brand"><div class="logo">S</div><div class="brandtext"><b>StreamNow<span style="color:var(--cyan)">24×7</span></b><br><small>Personal Streaming Studio</small></div></div>
 <div class="navlabel">WORKSPACE</div><nav class="nav">
 <button data-page="home" class="active"><span class="ico">⌂</span><span class="navtext">Home</span></button>
@@ -286,9 +286,23 @@ body.login-mode .app{display:none!important}
  <strong id="homeStatus">OFFLINE</strong><div id="homePreview"></div><button id="homeStart"></button><button id="homeStop"></button><span id="homeDot"></span><span id="homeStatusLine">Preview બંધ છે · YouTube પર LIVE નથી</span>
 </div>
 </section>
-<section class="page" id="page-videos"><div class="hero"><div><div class="eyebrow">CONTENT MANAGEMENT</div><h1>Video Library</h1><p>તમારા original MP4 વીડિયો ઉમેરો, preview જુઓ અને જરૂર ન હોય તે remove કરો.</p></div><div class="badge" id="videoCountBadge">0 VIDEOS</div></div>
-<div class="grid"><div class="card"><h2>Upload New Video</h2><div class="upload"><div class="play">＋</div><b>MP4 વીડિયો પસંદ કરો</b><p class="hint">તમારા ફોન અથવા કમ્પ્યુટરમાંથી વીડિયો પસંદ કરો.</p><input id="videoFiles" type="file" accept="video/mp4,video/*" multiple></div><p class="hint">હાલ વીડિયો આ browser session માં local preview માટે ઉપલબ્ધ રહેશે. Cloud પર upload અથવા બીજા device પર sync થતો નથી.</p></div><div class="card"><h2>Selected Video Preview</h2><div class="preview" id="videoPreview"><div class="placeholder">હજુ કોઈ વીડિયો પસંદ નથી.</div></div><div class="actions"><button class="btn primary" id="videoPlay" disabled>Play Preview</button><button class="btn danger" id="removeSelected" disabled>Remove Video</button></div></div></div>
-<div class="card" style="margin-top:17px"><h2>Your Videos</h2><div class="list" id="videoList"><div class="muted">હજુ કોઈ વીડિયો ઉમેર્યો નથી.</div></div></div></section>
+<section class="page" id="page-videos">
+<div class="hero"><div><div class="eyebrow">CONTENT MANAGEMENT</div><h1>Video Library</h1><p>તમારા વીડિયો અહીં ઉમેરો અને મેનેજ કરો.</p></div></div>
+<div class="card">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+  <div><h2 style="margin:0 0 5px">Video Storage</h2><div class="muted" style="font-size:12px" id="storageText">0 MB / 2 GB used · 1 Slot</div></div>
+  <label class="btn primary" for="videoFiles">＋ Upload Video</label>
+  <input id="videoFiles" type="file" accept="video/mp4,video/*" multiple hidden>
+ </div>
+ <div style="height:9px;background:#091223;border:1px solid #34435d;border-radius:20px;overflow:hidden;margin-top:14px"><div id="storageBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:20px"></div></div>
+ <p class="hint" style="margin-bottom:0">1 Slot = 2 GB કુલ Storage · 2 Slot = 4 GB કુલ Storage · દરેક Video વધુમાં વધુ 2 GB.</p>
+</div>
+<div class="card" style="margin-top:14px">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">Your Videos</h2><span class="badge" id="videoCountBadge">0 VIDEOS</span></div>
+ <div class="video-library-grid" id="videoList" style="margin-top:14px"><div class="muted">હજુ કોઈ વીડિયો Upload કર્યો નથી.</div></div>
+</div>
+<div hidden><div id="videoPreview"></div><button id="videoPlay" disabled></button><button id="removeSelected" disabled></button></div>
+</section>
 <section class="page" id="page-slot"><div class="hero"><div><div class="eyebrow">STREAM MANAGEMENT</div><h1>Live Slot</h1><p>તમારી વ્યક્તિગત streaming slot અને YouTube connection ની સ્થિતિ.</p></div><div class="badge">01 PERSONAL SLOT</div></div>
 <div class="grid"><div class="card"><h2>My Live Slot</h2><div class="slot"><div class="muted">CURRENT SLOT</div><div class="slotnum">01</div><b>GO GUJARATI</b><p class="hint">તમારી વ્યક્તિગત slot · એક સમયે એક stream</p><div class="status"><span class="dot"></span>OFFLINE · Encoder not connected</div></div><div class="actions"><button class="btn primary" onclick="go('videos')">Choose Video</button><button class="btn secondary" id="slotCheck">Check Status</button></div></div>
 <div class="card"><h2>Connection Details</h2><div class="field"><label>YouTube Channel</label><input value="GO GUJARATI" readonly></div><div class="field"><label>Stream Connection</label><input value="Not connected" readonly></div><div class="notice">તમારી YouTube Stream Key હજી અહીં નાખશો નહીં. Secure backend connection આગળના તબક્કામાં બનાવવાનું છે.</div></div></div></section>
@@ -306,10 +320,47 @@ document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',(
 function showLogin(){document.body.classList.add('login-mode');$('mainApp').style.display='none';$('loginPage').style.display='flex'}
 function showApp(){document.body.classList.remove('login-mode');$('loginPage').style.display='none';$('mainApp').style.display='block'}
 $('loginBtn').addEventListener('click',()=>{if(!$('loginUser').value.trim()||!$('loginPass').value){alert('Username અને password નાખો.');return}showApp();$('topName').textContent=$('loginUser').value.trim();$('profileName').value=$('loginUser').value.trim();$('profileDisplay').textContent=$('loginUser').value.trim();$('avatarTop').textContent=$('loginUser').value.trim().charAt(0).toUpperCase()});
-function setVideoPreview(target,idx){if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(videos[idx].file);target.innerHTML='<video id="activeVideo" controls playsinline loop></video>';$('activeVideo').src=objectUrl;selected=idx;$('videoPlay').disabled=false;$('removeSelected').disabled=false;renderVideos()}
-function renderVideos(){$('videoCountBadge').textContent=videos.length+' VIDEOS';$('homeVideos').textContent=videos.length;$('videoList').innerHTML='';if(!videos.length){$('videoList').innerHTML='<div class="muted">હજુ કોઈ વીડિયો ઉમેર્યો નથી.</div>';return}videos.forEach((v,i)=>{const el=document.createElement('div');el.className='rowitem';const info=document.createElement('div');const b=document.createElement('b');b.textContent=v.file.name;const s=document.createElement('small');s.textContent=(v.file.size/1048576).toFixed(1)+' MB';info.append(b,s);const actions=document.createElement('div');actions.style.display='flex';actions.style.gap='7px';const choose=document.createElement('button');choose.className='btn secondary';choose.textContent='Preview';choose.onclick=()=>setVideoPreview($('videoPreview'),i);const del=document.createElement('button');del.className='btn danger';del.textContent='Remove';del.onclick=()=>removeVideo(i);actions.append(choose,del);el.append(info,actions);$('videoList').append(el)})}
-function removeVideo(i){videos.splice(i,1);if(selected===i){selected=-1;$('videoPreview').innerHTML='<div class="placeholder">વીડિયો remove થયો.</div>';$('videoPlay').disabled=true;$('removeSelected').disabled=true;if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null}}else if(selected>i)selected--;renderVideos()}
-$('videoFiles').addEventListener('change',e=>{Array.from(e.target.files||[]).forEach(file=>{if(file.type.startsWith('video/'))videos.push({file})});e.target.value='';renderVideos();if(videos.length)setVideoPreview($('videoPreview'),videos.length-1)});
+const BYTES_GB=1024*1024*1024;const SLOT_COUNT=1;const STORAGE_LIMIT=SLOT_COUNT*2*BYTES_GB;const MAX_VIDEO_SIZE=2*BYTES_GB;
+function formatSize(bytes){return bytes>=BYTES_GB?(bytes/BYTES_GB).toFixed(2)+' GB':(bytes/1048576).toFixed(1)+' MB'}
+function setVideoPreview(target,idx){if(!videos[idx])return;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(videos[idx].file);target.innerHTML='<video id="activeVideo" controls playsinline loop></video>';$('activeVideo').src=objectUrl;selected=idx;$('videoPlay').disabled=false;$('removeSelected').disabled=false;renderVideos()}
+function renderVideos(){
+ const used=videos.reduce((sum,v)=>sum+v.file.size,0);
+ $('videoCountBadge').textContent=videos.length+' VIDEOS';
+ $('homeVideos').textContent=videos.length;
+ $('storageText').textContent=formatSize(used)+' / '+(SLOT_COUNT*2)+' GB used · '+SLOT_COUNT+' Slot'+(SLOT_COUNT>1?'s':'');
+ $('storageBar').style.width=Math.min(100,used/STORAGE_LIMIT*100)+'%';
+ const list=$('videoList');list.innerHTML='';
+ if(!videos.length){list.innerHTML='<div class="muted">હજુ કોઈ વીડિયો Upload કર્યો નથી.</div>';return}
+ videos.forEach((v,i)=>{
+  const card=document.createElement('div');card.className='video-tile';
+  const media=document.createElement('video');media.src=URL.createObjectURL(v.file);media.controls=true;media.playsInline=true;media.preload='metadata';media.className='video-tile-media';
+  const del=document.createElement('button');del.className='video-delete';del.type='button';del.title='Remove Video';del.setAttribute('aria-label','Remove '+v.file.name);del.textContent='🗑';
+  del.onclick=()=>removeVideo(i);
+  const name=document.createElement('div');name.className='video-tile-name';name.textContent=v.file.name;name.title=v.file.name;
+  const size=document.createElement('small');size.className='muted';size.textContent=formatSize(v.file.size);
+  card.append(media,del,name,size);list.append(card);
+ });
+}
+function removeVideo(i){
+ if(!videos[i])return;
+ const fileName=videos[i].file.name;
+ if(!confirm('શું તમે "'+fileName+'" વીડિયો Remove કરવા માંગો છો?'))return;
+ videos.splice(i,1);
+ if(selected===i){selected=-1;$('videoPreview').innerHTML='';$('videoPlay').disabled=true;$('removeSelected').disabled=true;if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null}}
+ else if(selected>i)selected--;
+ renderVideos();
+}
+$('videoFiles').addEventListener('change',e=>{
+ const incoming=Array.from(e.target.files||[]);
+ for(const file of incoming){
+  if(!file.type.startsWith('video/')){alert(file.name+': ફક્ત Video file Upload કરી શકાય.');continue}
+  if(file.size>MAX_VIDEO_SIZE){alert(file.name+': એક Video 2 GBથી મોટો હોઈ શકતો નથી.');continue}
+  const used=videos.reduce((sum,v)=>sum+v.file.size,0);
+  if(used+file.size>STORAGE_LIMIT){alert('Storage limit પૂરી થઈ ગઈ છે. '+SLOT_COUNT+' Slot માટે કુલ '+(SLOT_COUNT*2)+' GB જ ઉપલબ્ધ છે.');continue}
+  videos.push({file});
+ }
+ e.target.value='';renderVideos();
+});
 $('videoPlay').addEventListener('click',async()=>{const v=$('activeVideo');if(v)try{await v.play()}catch{}});
 $('removeSelected').addEventListener('click',()=>{if(selected>=0)removeVideo(selected)});
 $('homeStart').addEventListener('click',async()=>{if(selected<0&&videos.length){setVideoPreview($('homePreview'),0)}else if(selected<0){alert('પહેલા Video Library માં MP4 ઉમેરો.');go('videos');return}const v=$('activeVideo');if(v){try{await v.play();playing=true;$('homeStatus').textContent='PREVIEW';$('homeDot').classList.add('green');$('homeStatusLine').textContent='Local preview ચાલુ છે · YouTube પર LIVE નથી';$('homeStop').disabled=false}catch{}}});
