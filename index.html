@@ -177,6 +177,77 @@ body.login-mode .loginbox .hint{font-size:12px;line-height:1.6;margin-top:12px}
   transform:none!important;
  }
 }
+
+/* Final login layout: one consistent responsive rule set */
+html,body{min-height:100%;margin:0}
+body.login-mode{min-height:100svh;height:auto;overflow-x:hidden;overflow-y:auto}
+body.login-mode .sidebar,
+body.login-mode #mainApp{display:none!important}
+body.login-mode #loginPage{
+ display:grid!important;
+ position:relative!important;
+ inset:auto!important;
+ width:100%!important;
+ min-height:100svh!important;
+ height:auto!important;
+ padding:28px 18px!important;
+ margin:0!important;
+ box-sizing:border-box!important;
+ place-items:center!important;
+ overflow:visible!important;
+ background:radial-gradient(700px 460px at 50% 0%,#173b55 0%,transparent 68%),#080e1b!important;
+}
+body.login-mode .loginwrap{
+ display:block!important;
+ width:min(100%,460px)!important;
+ max-width:460px!important;
+ max-height:none!important;
+ margin:0 auto!important;
+ transform:none!important;
+}
+body.login-mode .loginbrand{
+ display:block!important;
+ text-align:center!important;
+ margin:0 0 20px!important;
+}
+body.login-mode .loginbrand .logo{
+ width:58px!important;
+ height:58px!important;
+ margin:0 auto 12px!important;
+ border-radius:18px!important;
+ font-size:22px!important;
+}
+body.login-mode .loginbrand b{font-size:22px!important}
+body.login-mode .loginbrand p{font-size:14px!important;margin:7px 0 0!important}
+body.login-mode .loginbox{
+ width:100%!important;
+ padding:28px!important;
+ border-radius:18px!important;
+}
+body.login-mode .loginbox h2{font-size:21px!important;margin:0 0 10px!important}
+body.login-mode .loginbox>p{font-size:13px!important;margin:0 0 14px!important}
+body.login-mode .loginbox .field{margin:14px 0!important}
+body.login-mode .loginbox .field label{font-size:12px!important;margin-bottom:7px!important}
+body.login-mode .loginbox .field input{width:100%!important;min-height:50px!important;padding:13px 14px!important;font-size:15px!important}
+body.login-mode .loginbox .btn{width:100%!important;min-height:50px!important;padding:13px 16px!important;font-size:14px!important}
+body.login-mode .loginbox .hint{font-size:11px!important;line-height:1.5!important;margin:12px 0 0!important}
+@media(max-width:600px){
+ body.login-mode #loginPage{padding:20px 16px!important}
+ body.login-mode .loginwrap{width:100%!important;max-width:460px!important}
+ body.login-mode .loginbrand{margin-bottom:18px!important}
+ body.login-mode .loginbox{padding:22px!important}
+ body.login-mode .loginbox .field{margin:13px 0!important}
+}
+@media(max-height:650px){
+ body.login-mode #loginPage{padding:12px 16px!important}
+ body.login-mode .loginbrand{margin-bottom:10px!important}
+ body.login-mode .loginbrand .logo{width:48px!important;height:48px!important;margin-bottom:7px!important}
+ body.login-mode .loginbox{padding:18px!important}
+ body.login-mode .loginbox .field{margin:9px 0!important}
+ body.login-mode .loginbox .field input{min-height:44px!important}
+ body.login-mode .loginbox .btn{min-height:46px!important}
+}
+
 </style></head><body><div class="app">
 <aside class="sidebar"><div class="brand"><div class="logo">S</div><div class="brandtext"><b>StreamNow<span style="color:var(--cyan)">24×7</span></b><br><small>Personal Streaming Studio</small></div></div>
 <div class="navlabel">WORKSPACE</div><nav class="nav">
