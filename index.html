@@ -162,6 +162,21 @@ body.login-mode .loginbox .hint{font-size:12px;line-height:1.6;margin-top:12px}
  body.login-mode .loginbox{padding:22px!important}
  body.login-mode .loginbox .field{margin:13px 0}
 }
+
+/* Remove excessive empty space above the login content on phones */
+@media(max-width:600px){
+ body.login-mode #loginPage{
+  min-height:100svh!important;
+  height:auto!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  padding:18px 14px 24px!important;
+ }
+ body.login-mode .loginwrap{
+  margin:0 auto!important;
+  transform:none!important;
+ }
+}
 </style></head><body><div class="app">
 <aside class="sidebar"><div class="brand"><div class="logo">S</div><div class="brandtext"><b>StreamNow<span style="color:var(--cyan)">24×7</span></b><br><small>Personal Streaming Studio</small></div></div>
 <div class="navlabel">WORKSPACE</div><nav class="nav">
